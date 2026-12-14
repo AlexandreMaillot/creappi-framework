@@ -1,0 +1,18 @@
+# Secrets
+**/.env
+!**/.env.example
+**/service_account.json
+**/key.properties
+**/*.jks
+**/*.keystore
+.vscode/admin-defines.json
+
+# Artefacts de build
+**/build/
+**/.dart_tool/
+.firebase/
+firebase-debug.log
+
+# OS et IDE
+.DS_Store
+*.iml
