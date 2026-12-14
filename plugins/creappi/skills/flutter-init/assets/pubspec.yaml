@@ -1,0 +1,41 @@
+name: {{SLUG}}_workspace
+publish_to: none
+
+environment:
+  sdk: ^{{DART_SDK}}
+
+# L'API Dart Frog (apps/{{SLUG}}_api) est VOLONTAIREMENT hors workspace : ses
+# dépendances serveur entrent en conflit avec la résolution Flutter.
+workspace:
+  - apps/{{SLUG}}_app
+  - packages/core_package
+
+dev_dependencies:
+  melos: ^{{MELOS_VERSION}}
+
+# Depuis Melos 7, la configuration vit ici : pas de fichier melos.yaml.
+melos:
+  scripts:
+    analyze:
+      description: Analyse statique de tout le workspace
+      run: dart analyze .
+    format:
+      description: Formate tout le code Dart
+      run: dart format .
+    test:
+      description: Tests Flutter des paquets qui ont un dossier test/
+      exec: flutter test
+      packageFilters:
+        dirExists: test
+        flutter: true
+    test:dart:
+      description: Tests des paquets Dart purs
+      exec: dart test
+      packageFilters:
+        dirExists: test
+        flutter: false
+    gen:
+      description: Génération de code (build_runner)
+      exec: dart run build_runner build
+      packageFilters:
+        dependsOn: build_runner

@@ -15,7 +15,7 @@ Lancer dans l'ordre, chacun jusqu'à son propre accord :
 
 1. `aidd-context:00-onboard` : point de départ, il dit où en est le projet.
 2. `aidd-context:01-bootstrap` : architecture et stack validées dans `INSTALL.md`.
-   Le socle technique lui-même (création de l'app, CI, etc.) n'est pas fait ici.
+   Le socle technique lui-même (création de l'app) vient après, au point 3.
 3. `aidd-context:02-project-memory` : mémoire `aidd_docs/memory/` et `CLAUDE.md`.
    Ajouter ensuite au `CLAUDE.md` les sections « Où écrire ce qu'on apprend » et
    « Mémoire détaillée (à lire à la demande) » de
@@ -27,8 +27,12 @@ commité dans sa PR ou une petite PR de mémoire, et n'écrit jamais dans `CLAUD
 
 ## 3. Socle technique
 
-Hors de ce skill : rappeler de lancer le skill de socle technique de l'utilisateur, puis
-cocher quand il dit l'avoir fait (ou noter « sauté » et pourquoi).
+- App Flutter : proposer `creappi:flutter-init`, sur le Mac, dans le clone du projet (mode
+  dépôt existant). Le lancer seulement après un « oui » explicite : il crée l'app et, si
+  Firebase est retenu, un projet Firebase. Cocher à son rapport final.
+- Autre type (jeu, site, API) : rappeler de lancer le skill de socle de l'utilisateur,
+  puis cocher quand il dit l'avoir fait.
+- Pas maintenant : noter « sauté » et pourquoi, puis continuer le parcours.
 
 ## Sortie
 

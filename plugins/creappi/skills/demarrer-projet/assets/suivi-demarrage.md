@@ -29,8 +29,8 @@ Suivi du skill `creappi:demarrer-projet`. `[x]` fait, `[-]` sauté (raison), `[ 
 - [ ] mémoire du projet (02-project-memory, CLAUDE.md)
 - [ ] sections mémoire du CLAUDE.md (où écrire ce qu'on apprend, index de `internal/`)
 
-## 5. Socle technique (hors de ce skill)
-- [ ] socle technique lancé avec son skill dédié
+## 5. Socle technique
+- [ ] socle technique créé (`creappi:flutter-init` pour une app Flutter, sinon le skill dédié)
 
 ## 6. Cadrage et backlog
 - [ ] étude de cadrage (verdict)

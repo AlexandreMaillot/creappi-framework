@@ -35,3 +35,4 @@ Valables pour tous les projets du poste, jamais dans un dépôt.
 | `marketplace.name` | nom de la marketplace des plugins | `aidd-framework` |
 | `marketplace.source` | dépôt qui la sert (le fork) | `AlexandreMaillot/framework` |
 | `workspaceDir` | dossier où cloner les projets | `~/StudioProjects` |
+| `company` | coordonnées de l'entreprise, décrites et lues par `flutter-init` | `{ "name": "…" }` |

@@ -31,8 +31,9 @@ flowchart LR
   dans le dépôt une fois cloné, en mémoire de conversation avant. Au lancement, s'il existe,
   le relire et reprendre à la première ligne non cochée. Une étape sautée est notée
   « sautée » avec sa raison, jamais effacée. Commiter le suivi à chaque étape.
-- **Hors de ce skill : le socle technique** (création de l'app, flavors, CI, Firebase,
-  signature, icône). Il a son propre skill ; ce parcours le rappelle à sa place, sans le faire.
+- **Socle technique** (création de l'app, flavors, Firebase, signature) : pour une app
+  Flutter, ce parcours propose `creappi:flutter-init` à sa place et ne le lance qu'avec le
+  « oui ». Pour un autre type de projet, il rappelle seulement de lancer le skill dédié.
 - **Rien d'irréversible sans accord.** Créer un dépôt, un tableau, des labels, pousser : annoncer la commande exacte et attendre le « oui » la première
   fois dans la conversation. Jamais de secret (mot de passe, clé `.p8`, jeton) dans la
   conversation ni dans un fichier suivi.

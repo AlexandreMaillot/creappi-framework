@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "run-api-dev",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/run-api-dev.sh",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "group": "api"
+            },
+            "problemMatcher": {
+                "owner": "dart-frog",
+                "source": "dart_frog",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^\\s*(.*)$",
+                    "message": 1
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*Serving\\.\\.\\..*",
+                    "endsPattern": ".*Running on http://.*"
+                }
+            }
+        }
+    ]
+}
