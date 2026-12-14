@@ -7,7 +7,7 @@ Sauter un skill absent de la session en le disant.
    pas favorable, arrêter le parcours ici et le noter.
 2. **Spécifier** selon le type du projet :
    - jeu : `conception-jeu` (cahier des charges de jeu), puis `ai-game-designer` ;
-   - app : `cahier-des-charges` (user stories, estimation, devis, contrat), avec
+   - app : `creappi:cahier-des-charges` (user stories, estimation, devis, contrat), avec
      `boucle-engagement` si la rétention compte, puis `ai-designer`.
 3. **Maquettes** : dans Doop, sur le Mac (jamais par un prompt pour un outil de design à
    faire coller à l'utilisateur), puis versées dans le dépôt ; ce parcours rappelle seulement

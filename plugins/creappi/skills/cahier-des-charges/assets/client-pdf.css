@@ -1,0 +1,55 @@
+@page { size: A4; margin: 16mm 15mm 18mm }
+@page:first { margin: 0 }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { font-family: Inter, sans-serif; color: #1f2a27; font-size: 10pt; line-height: 1.5; margin: 0 }
+h1, h2, h3 { margin: 0; color: #2f5a4b }
+.cover { height: 297mm; width: 210mm; position: relative; background: linear-gradient(160deg, #fff 0%, #eef5f1 55%, #dcebe3 100%); padding: 22mm 20mm; page-break-after: always; overflow: hidden }
+.blob { position: absolute; border-radius: 50%; opacity: .35 }
+.blob.green { width: 120mm; height: 120mm; background: #91b89c; right: -40mm; top: -30mm }
+.blob.yellow { width: 90mm; height: 90mm; background: #f4c95d; left: -35mm; bottom: 20mm; opacity: .18 }
+.logo { height: 36mm; display: block; position: relative; margin: -3mm 0 0 -3mm }
+.kicker { margin-top: 55mm; text-transform: uppercase; letter-spacing: .18em; font-size: 9pt; color: #6aa287; font-weight: 600 }
+.cover h1 { font-size: 38pt; line-height: 1.05; margin-top: 4mm; font-weight: 700; max-width: 150mm }
+.sub { font-size: 15pt; margin-top: 6mm; max-width: 120mm }
+.meta { position: absolute; bottom: 22mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; align-items: flex-start; font-size: 9pt; color: #4b5b56; border-top: 1px solid #c9ddd3; padding-top: 5mm }
+.conf { background: #2f5a4b; color: #fff; border-radius: 20px; padding: 1mm 4mm; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase }
+.title { font-size: 22pt; font-weight: 700; margin-bottom: 2mm }
+.title.small { font-size: 16pt; margin-top: 6mm }
+.lead { font-size: 11pt; color: #3c4a46; margin: 0 0 6mm }
+.row { display: flex; gap: 4mm; margin: 4mm 0 }
+.kpi, .space { flex: 1; border-radius: 4mm; padding: 4mm 5mm; border: 1px solid #d7e7de }
+.kpi b { display: block; font-size: 24pt; color: #6aa287; line-height: 1.1 }
+.kpi span, .space p { font-size: 9pt; color: #4b5b56 }
+.space { background: #eef5f1 }
+.space h3 { font-size: 11.5pt; margin-top: 3mm }
+.space p { margin: 1.5mm 0 0 }
+.how { border-radius: 4mm; background: #fbf7ef; border: 1px solid #f1e4c9; padding: 4mm 6mm }
+.how h3 { font-size: 12pt; color: #8a6a2b; margin-bottom: 2mm }
+.how p { margin: 1mm 0; font-size: 9.5pt }
+.toc { margin-top: 3mm; columns: 2; column-gap: 8mm }
+.toc div { display: flex; align-items: center; gap: 3mm; padding: 1.3mm 0; border-bottom: 1px dashed #d7e3dc; break-inside: avoid }
+.toc .t { flex: 1 }
+.toc .n { font-size: 8.5pt; color: #6b7b76; background: #eef5f1; border-radius: 10px; padding: .3mm 2.5mm }
+.badge { width: 6.5mm; height: 6.5mm; border-radius: 2mm; color: #fff; font-weight: 700; font-size: 9pt; display: inline-flex; align-items: center; justify-content: center; flex: none }
+.badge.big { width: 12mm; height: 12mm; border-radius: 3.5mm; font-size: 16pt }
+.newpage { page-break-before: always }
+.theme { margin-bottom: 8mm }
+.theme-h { display: flex; gap: 5mm; align-items: center; padding: 4mm; border-radius: 4mm; margin: 0 0 4mm; break-inside: avoid; break-after: avoid }
+.theme-h h2 { font-size: 16pt }
+.theme-h p { margin: .5mm 0 0; color: #4b5b56 }
+.card { border: 1px solid #e3ece7; border-top: 3px solid; border-radius: 3.5mm; padding: 4mm 5mm; margin-bottom: 3.5mm; break-inside: avoid; background: #fff }
+.card-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5mm }
+.id { font-weight: 700; font-size: 9pt; letter-spacing: .05em }
+.role { font-size: 8pt; font-weight: 600; border-radius: 10px; padding: .5mm 3mm }
+.story { margin: 0 0 2.5mm; font-size: 10.5pt }
+.story b, .checks b { color: #2f5a4b }
+.ac { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .12em; color: #7b8b86; font-weight: 600; margin-bottom: 1mm }
+.checks { list-style: none; padding: 0; margin: 0 }
+.checks li { position: relative; padding-left: 6mm; margin: 1mm 0; font-size: 9.3pt; color: #33413d }
+.checks li:before { content: "✓"; position: absolute; left: 0; top: 0; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #eef5f1; color: #6aa287; font-size: 7.5pt; font-weight: 700; display: flex; align-items: center; justify-content: center }
+.note { margin-top: 2.5mm; font-size: 8.8pt; background: #fbf7ef; border-left: 3px solid #e9a86b; padding: 2mm 3mm; border-radius: 0 2mm 2mm 0; color: #6b5428 }
+.exgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 5mm }
+.ex { display: flex; gap: 3mm; align-items: flex-start; background: #f6f7f7; border-radius: 3mm; padding: 3mm 4mm; font-size: 9.2pt; break-inside: avoid }
+.x { flex: none; width: 5mm; height: 5mm; border-radius: 50%; background: #e5e8e7; color: #6b7774; font-size: 7pt; display: flex; align-items: center; justify-content: center; font-weight: 700 }
+.end { margin-top: 10mm; text-align: center; break-inside: avoid }
+.end img { height: 28mm }

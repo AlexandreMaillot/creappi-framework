@@ -1,0 +1,45 @@
+{
+  "projet": "Projet Exemple",
+  "sous_titre": "L'application qui simplifie la réservation de vélos.",
+  "client": "Madame Exemple",
+  "date": "Décembre 2026",
+  "presentation": "Projet Exemple aide les habitants à réserver un vélo près de chez eux.",
+  "chiffres": [{ "valeur": "2", "texte": "plateformes : iOS et Android" }],
+  "espaces": [
+    { "nom": "Application cliente", "texte": "Sur mobile, pour réserver un vélo." },
+    { "nom": "Back-office", "texte": "Sur ordinateur, pour gérer le parc." }
+  ],
+  "themes": [
+    {
+      "titre": "Réservation",
+      "intro": "Trouver un vélo libre et le réserver.",
+      "stories": [
+        {
+          "id": "US-01",
+          "role": "client",
+          "je_veux": "réserver un vélo proche de moi",
+          "afin": "d'être sûr d'en trouver un à mon arrivée",
+          "criteres": [
+            "Étant donné un vélo libre, Quand le client le réserve, Alors le vélo devient indisponible pour les autres.",
+            "Et une confirmation s'affiche."
+          ],
+          "note": "La réservation se fait en ligne uniquement."
+        }
+      ]
+    },
+    {
+      "titre": "Gestion du parc",
+      "intro": "Suivre les vélos au quotidien.",
+      "stories": [
+        {
+          "id": "US-02",
+          "role": "administrateur",
+          "je_veux": "retirer un vélo en panne",
+          "afin": "que personne ne puisse le réserver",
+          "criteres": ["Étant donné un vélo en panne, Quand l'administrateur le retire, Alors il disparaît de la carte."]
+        }
+      ]
+    }
+  ],
+  "hors_perimetre": ["Paiement dans l'application", "Vélos électriques"]
+}
