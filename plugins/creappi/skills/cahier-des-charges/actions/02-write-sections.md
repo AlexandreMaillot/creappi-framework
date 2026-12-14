@@ -17,7 +17,7 @@ Les réponses de l'utilisateur et les sections pré-remplies.
    - L'utilisateur corrige : reprendre cette étape avec la correction.
 4. Écrire la section validée dans `<projet>-specification-section-<N>.md`, en minuscules, avec des tirets et sans accents.
 5. Remettre le fichier à l'utilisateur et reprendre à l'étape 1 jusqu'à la dixième section.
-6. Lire [03-generate-contract.md](03-generate-contract.md).
+6. Lire [03-build-client-pdf.md](03-build-client-pdf.md).
 
 ## Output
 
