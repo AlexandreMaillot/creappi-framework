@@ -1,4 +1,4 @@
-# 05 - Deliver
+# 06 - Deliver
 
 Get each text accepted, then put it where it waits for its day.
 
@@ -20,7 +20,8 @@ The reviewed week file.
    - No tool, network not connected, or limit reached: give the text ready to paste, and say so.
    - Group or forum: give the text to the user as an option.
 5. Tell the user what is scheduled, what they must do themselves and on which day.
-6. Read [write](03-write.md) with the user's words, when they correct a text.
+6. Read [illustrate](05-illustrate.md) with the user's words, when they correct a visual.
+7. Read [write](03-write.md) with the user's words, when they correct a text.
 
 ## Output
 
