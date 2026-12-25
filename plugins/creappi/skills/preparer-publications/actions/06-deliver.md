@@ -17,7 +17,8 @@ The reviewed week file, and the permissions file when it exists.
    - Already in the tool: leave it alone.
    - No tool, network not connected, limit reached, or tool that cannot carry the visual: give the text and its visual ready to paste, and say so.
    - Group or forum: give the text to the user as an option.
-3. Show the user each text not shown yet in full, with its network, day and visual.
+3. Show the user in full each text whose exact words were not shown yet for this week, with its network, day and visual.
+   - Week taken up again to deliver only: show every text that waits for an answer.
    - Already scheduled: say when it goes out, and that one word from them withdraws it.
    - No text waiting for an answer, or the user asked to leave the rest for later: go to step 7.
 4. End the turn and wait for the user's answer.
@@ -27,7 +28,7 @@ The reviewed week file, and the permissions file when it exists.
 5. Mark each accepted text as accepted, with the date.
    - Text that shows a person: accept it only once the user confirms that person's agreement, then write it in the material file.
    - Text scheduled `sans attendre` that the user withdraws: remove it from the tool, then mark it as refused.
-6. Return to step 2 with the texts just accepted.
+6. Put the texts just accepted in the tool, as in step 2.
 7. Tell the user what is scheduled, what they must do themselves and on which day.
 8. Read [illustrate](05-illustrate.md) with the user's words, when they correct a visual.
 9. Read [write](03-write.md) with the user's words, when they correct a text.

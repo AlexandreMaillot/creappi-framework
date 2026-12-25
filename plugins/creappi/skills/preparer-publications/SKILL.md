@@ -9,6 +9,7 @@ description: Writes the week's posts of an accepted social media strategy throug
 flowchart LR
   entry([week to prepare]) --> prepare["actions/01-prepare.md"]
   prepare -->|"no accepted strategy"| stopped((strategy first))
+  prepare -->|"week already written"| deliver
   prepare --> gather["actions/02-gather.md"]
   gather --> write["actions/03-write.md"]
   write --> review["actions/04-review.md"]
