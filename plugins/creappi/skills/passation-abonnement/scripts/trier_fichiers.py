@@ -2,10 +2,11 @@
 """Trie les fichiers du projet pour une passation : ne garde que ce qui n'a pas déjà été transmis.
 
   trier_fichiers.py SOURCE --deja LISTE.md [--deja ANCIEN.zip] [--exclure REGLES.txt]
-                    --liste fichiers-transmis.md --zips DOSSIER --nom PREFIXE
+                    --liste fichiers-transmis.md --zips DOSSIER --projet NOM
 
 L'empreinte ignore les métadonnées des images et des vidéos : le dossier du
 projet en ajoute à l'écriture, le même fichier y change donc de taille.
+Chaque zip porte le nom du projet, dans son nom et dans le dossier qu'il contient.
 Règles d'exclusion : une par ligne, « motif | raison » (motif glob sur le chemin).
 """
 
@@ -21,7 +22,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 LIGNE = re.compile(r"^([0-9a-f]{20}) (.+)$")
+NOM_DE_PROJET = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 POIDS_PAR_ZIP = 180_000_000
+RACINE = "fichiers-du-projet-"
 DEJA_COMPRESSES = (".png", ".jpg", ".jpeg", ".webp", ".mp4", ".mp3", ".ogg", ".gz", ".zip", ".npz")
 
 
@@ -100,11 +103,16 @@ def empreinte_du_fichier(chemin):
         return empreinte(fichier.read())
 
 
+def sans_racine(chemin):
+    premier, _, reste = chemin.partition("/")
+    return reste if reste and premier.startswith(RACINE) else chemin
+
+
 def lire_deja(chemin):
     if chemin.endswith(".zip"):
         with zipfile.ZipFile(chemin) as archive:
             return {
-                (empreinte(archive.read(entree)), entree.filename)
+                (empreinte(archive.read(entree)), sans_racine(entree.filename))
                 for entree in archive.infolist()
                 if not entree.is_dir()
             }
@@ -134,8 +142,8 @@ def lister(source):
                 yield os.path.relpath(chemin, source)
 
 
-def ranger_en_zips(source, chemins, dossier, nom):
-    """Range par ordre de chemin ; chaque zip s'ouvre seul."""
+def ranger_en_zips(source, chemins, dossier, projet):
+    """Range par ordre de chemin ; chaque zip s'ouvre seul, dans un dossier au nom du projet."""
     os.makedirs(dossier, exist_ok=True)
     paquets, poids = [[]], 0
     for chemin in chemins:
@@ -148,12 +156,12 @@ def ranger_en_zips(source, chemins, dossier, nom):
     for numero, paquet in enumerate(paquets, 1):
         if not paquet:
             continue
-        sortie = os.path.join(dossier, f"{nom}-{numero}.zip")
+        sortie = os.path.join(dossier, f"fichiers-nouveaux-{projet}-{date.today().isoformat()}-{numero}.zip")
         with zipfile.ZipFile(sortie, "x") as archive:
             for chemin in paquet:
                 compresse = chemin.lower().endswith(DEJA_COMPRESSES)
                 mode = zipfile.ZIP_STORED if compresse else zipfile.ZIP_DEFLATED
-                archive.write(os.path.join(source, chemin), chemin, mode)
+                archive.write(os.path.join(source, chemin), f"{RACINE}{projet}/{chemin}", mode)
         print(f"{sortie} : {len(paquet)} fichiers, {os.path.getsize(sortie) / 1e6:.0f} Mo")
 
 
@@ -183,8 +191,10 @@ def main():
     arguments.add_argument("--exclure")
     arguments.add_argument("--liste", required=True)
     arguments.add_argument("--zips", help="sans ce dossier, affiche le tri sans rien zipper")
-    arguments.add_argument("--nom", default="fichiers")
+    arguments.add_argument("--projet", help="nom du projet, en minuscules et sans espaces ; exigé avec --zips")
     options = arguments.parse_args()
+    if options.zips and not NOM_DE_PROJET.fullmatch(options.projet or ""):
+        arguments.error("--zips demande --projet : minuscules, chiffres et tirets")
 
     with ThreadPoolExecutor(4) as equipe:
         transmis = set().union(*equipe.map(lire_deja, options.deja))
@@ -215,7 +225,7 @@ def main():
         print(f"  {poids / 1e6:7.1f} Mo  {nombre:5}  {cle}")
 
     if options.zips:
-        ranger_en_zips(options.source, [chemin for _, chemin in nouveaux], options.zips, options.nom)
+        ranger_en_zips(options.source, [chemin for _, chemin in nouveaux], options.zips, options.projet)
         ecrire_liste(options.liste, transmis | set(nouveaux), ecartes)
     return 0
 
