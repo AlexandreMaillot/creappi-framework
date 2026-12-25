@@ -25,6 +25,7 @@ The reviewed week file, and the permissions file when it exists.
    - Preference that will hold for the next weeks: add it to the product sheet.
    - Text refused: mark it as refused, with the reason.
    - Run without any means to ask: leave the texts as proposals, then stop.
+   - Text or visual to correct: remove it from the tool when it is already there, then mark it as `proposé`, `corrigé`.
 5. Mark each accepted text as accepted, with the date.
    - Text that shows a person: accept it only once the user confirms that person's agreement, then write it in the material file.
    - Text scheduled `sans attendre` that the user withdraws: remove it from the tool, then mark it as refused.
