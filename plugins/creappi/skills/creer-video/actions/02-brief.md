@@ -1,0 +1,22 @@
+# 02 - Brief
+
+Write the brief that the three agents share.
+
+## Input
+
+The answers and the project's own material.
+
+## Process
+
+1. Create the working folder `~/videos/<slug>/`, outside the repository.
+2. Write `brief.md` in that folder.
+   - The user's words, copied exactly.
+   - Each answer, marked as given, found or assumed.
+   - The format, length and network rules per [formats.md](../references/formats.md).
+   - The facts, screens and prices found in the project, each with its source.
+   - The path of the brand sheet and the paths of the material it names, after checking that each one exists.
+3. Read [concept](03-concept.md).
+
+## Output
+
+`brief.md`, enough for an agent that has read nothing else.

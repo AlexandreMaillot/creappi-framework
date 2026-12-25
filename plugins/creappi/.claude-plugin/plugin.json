@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "creappi",
-  "version": "0.8.0",
-  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), export a Claude project before a subscription change. Project values come from .claude/creappi.json.",
+  "version": "0.9.0",
+  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, export a Claude project before a subscription change. Project values come from .claude/creappi.json.",
   "author": {
     "name": "Alexandre Maillot",
     "url": "https://github.com/AlexandreMaillot"
@@ -16,7 +16,13 @@
     "./skills/push-rules",
     "./skills/emulator",
     "./skills/ouvrir-project",
-    "./skills/passation-abonnement"
+    "./skills/passation-abonnement",
+    "./skills/creer-video"
+  ],
+  "agents": [
+    "./agents/video-concept.md",
+    "./agents/video-plans.md",
+    "./agents/video-montage.md"
   ],
   "keywords": [
     "epic",
@@ -28,6 +34,7 @@
     "emulator",
     "github-project",
     "onboarding",
-    "gitlab"
+    "gitlab",
+    "video"
   ]
 }
