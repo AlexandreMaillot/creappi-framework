@@ -28,11 +28,12 @@
 
 - Temps par semaine : {{heures}}
 - Argent par mois : {{budget}}
-- Comptes, listes et relations déjà là : {{moyens_existants}}
+- Comptes ouverts, avec leur nombre d'abonnés : {{comptes}}
+- Images, vidéos et écrans disponibles : {{visuels}}
 - Ce que l'on refuse de faire : {{refus}}
 
-## Ce qui bloque un client aujourd'hui
+## Ce qui arrête un visiteur venu d'un réseau
 
-| Étape du client | Possible aujourd'hui | Ce qui bloque |
+| Étape | Possible aujourd'hui | Ce qui l'arrête |
 | --- | --- | --- |
 | {{etape}} | {{oui_non_ou_pas_verifie}} | {{blocage}} |
