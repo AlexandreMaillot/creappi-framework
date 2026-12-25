@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "creappi",
-  "version": "0.11.0",
-  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, make and animate 3D models through seven expert agents, decide a marketing strategy through three expert agents, export a Claude project before a subscription change. Project values come from .claude/creappi.json.",
+  "version": "0.12.0",
+  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, make a tutorial from the real screens through four expert agents, make and animate 3D models through seven expert agents, decide a marketing strategy through three expert agents, export a Claude project before a subscription change. Project values come from .claude/creappi.json.",
   "author": {
     "name": "Alexandre Maillot",
     "url": "https://github.com/AlexandreMaillot"
@@ -18,6 +18,7 @@
     "./skills/ouvrir-project",
     "./skills/passation-abonnement",
     "./skills/creer-video",
+    "./skills/creer-tuto",
     "./skills/creer-3d",
     "./skills/strategie-marketing"
   ],
@@ -25,6 +26,10 @@
     "./agents/video-concept.md",
     "./agents/video-plans.md",
     "./agents/video-montage.md",
+    "./agents/tuto-pedagogue.md",
+    "./agents/tuto-tournage.md",
+    "./agents/tuto-montage.md",
+    "./agents/tuto-spectateur.md",
     "./agents/modele-direction.md",
     "./agents/modele-sculpture.md",
     "./agents/modele-critique-forme.md",
@@ -48,6 +53,7 @@
     "onboarding",
     "gitlab",
     "video",
+    "tutorial",
     "3d",
     "marketing"
   ]
