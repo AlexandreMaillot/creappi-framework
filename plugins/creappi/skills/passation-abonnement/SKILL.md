@@ -55,15 +55,29 @@ Poster une liste d'étapes (checklist) au début et la tenir à jour. Écrire en
 
 Écrire `REPRENDRE.md` :
 - ce qui suit tout seul (dépôt, mémoire versionnée du dépôt comme `aidd_docs/memory` ou `CLAUDE.md`, plugins d'un fork) et ce qui ne suit pas ;
-- étapes dans l'ordre : relancer l'export avant de partir, connecter GitHub et les plugins sur le nouveau compte, créer le projet et coller les instructions, remettre la mémoire (joindre le zip et demander « recopie chaque fichier de `memoire-projet-claude/` dans la mémoire du projet, au même nom, sans rien changer »), remettre les fichiers du projet, relier l'ordinateur ;
+- étapes dans l'ordre : relancer l'export avant de partir, connecter GitHub et les plugins sur le nouveau compte, créer le projet et coller les instructions, remettre la mémoire (joindre le zip et demander « recopie chaque fichier de `memoire-projet-claude/` dans la mémoire du projet, au même nom, sans rien changer »), rouvrir l'ancien projet de l'autre abonnement s'il existe (il a déjà les anciens fichiers) au lieu d'en créer un, décompresser les zips de fichiers nouveaux aux mêmes chemins et garder `fichiers-transmis.md` dans `passation/`, relier l'ordinateur ;
 - un modèle de message pour relancer un fil, et un tableau « travail · branche · fichier de mémoire à lire · prochaine étape » ;
 - le contenu du zip.
 
 La mémoire versionnée du dépôt n'est pas copiée : un fichier de renvoi (`memoire-du-depot.md`) avec ses liens suffit.
 
-### 7. Fichiers du projet
+### 7. Fichiers du projet : seulement les nouveaux
 
-- `du -sh /mnt/project-files/` : s'ils existent, les mettre dans un second zip `fichiers-du-projet.zip` (en excluant `passation/`), à côté du premier. Ils ne suivent pas non plus.
+Ne jamais renvoyer un fichier que l'autre abonnement a déjà : l'envoi doit être court. La liste `fichiers-transmis.md` (une ligne par fichier : empreinte du contenu, chemin) dit ce qui a déjà été transmis, dans un sens ou dans l'autre.
+
+1. **Retrouver ce qui a été transmis** : `/mnt/project-files/passation/fichiers-transmis.md`. S'il manque, prendre les zips de fichiers des passations précédentes dans `passation/`. S'il n'y a ni l'un ni l'autre, c'est un premier export : le dire, tout part.
+2. **Écrire les exclusions** dans un fichier `motif | raison`, une par ligne, d'après les notes de chaque dossier : versions dépassées, brouillons, caches, copies, planches de travaux fusionnés, vidéos sources quand la version à publier est là, rendus qu'un script du projet refait. Vérifier que ce script existe avant d'écarter un rendu ; sinon l'écrire dans `REPRENDRE.md`.
+3. **Regarder le tri**, sans rien zipper :
+   ```bash
+   python3 -I <dossier du skill>/scripts/trier_fichiers.py /mnt/project-files/ \
+     --deja /mnt/project-files/passation/fichiers-transmis.md \
+     --exclure /home/user/exclure.txt --liste /home/user/export/fichiers-transmis.md
+   ```
+   `--deja` se répète et accepte aussi un ancien zip. Un dossier lourd et inattendu : l'ouvrir, puis compléter les exclusions.
+4. **Zipper** : la même commande avec `--zips /home/user/zips --nom fichiers-nouveaux-<AAAA-MM-JJ>`. Chaque zip fait au plus 180 Mo et s'ouvre seul. La liste est réécrite, avec les fichiers écartés et leur raison.
+5. Copier les zips dans `passation/`, la liste dans `passation/fichiers-transmis.md` (et elle part aussi dans le zip des notes), puis relire les copies (`cmp`).
+
+Les empreintes ignorent les métadonnées des images et des vidéos : le dossier du projet en ajoute à l'écriture, la taille d'un même fichier y change. Ne pas comparer par taille ni par date.
 
 ### 8. Aucun secret
 
@@ -73,11 +87,12 @@ La mémoire versionnée du dépôt n'est pas copiée : un fichier de renvoi (`me
 ### 9. Zipper et livrer
 
 - `zip -qr` du dossier de travail vers le chemin de sortie, vérifier la taille.
-- Un message à l'utilisateur, zip joint (`attached_outputs`), qui dit : le contenu en une ligne par fichier, le nombre de fils et de PR relevés, les cartes encore ouvertes, et qu'il faut relancer l'export juste avant le changement si des fils travaillent encore.
+- Un message à l'utilisateur, zip joint (`attached_outputs`), qui dit : le contenu en une ligne par fichier, le nombre de fils et de PR relevés, les cartes encore ouvertes, le nombre et le poids des zips de fichiers, ce qui a été écarté, et qu'il faut relancer l'export juste avant le changement si des fils travaillent encore.
 - Laisser le fil ouvert : l'utilisateur relira.
 
 ## Pièges
 
+- L'ancien projet garde les fichiers écartés : rien n'est supprimé, seulement pas renvoyé.
 - Les fils continuent de travailler pendant l'export : l'état des lieux est une photo, le dire.
 - Une session sur l'ordinateur de l'utilisateur (Remote Control) s'arrête avec l'ancien abonnement : le noter dans l'état des lieux.
 - Ne rien fusionner, pousser ni déplacer pendant l'export : c'est une lecture seule, sauf l'écriture du zip.
