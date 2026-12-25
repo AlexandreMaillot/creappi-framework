@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "creappi",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, make and animate 3D models through seven expert agents, decide a marketing strategy through three expert agents, export a Claude project before a subscription change. Project values come from .claude/creappi.json.",
   "author": {
     "name": "Alexandre Maillot",
