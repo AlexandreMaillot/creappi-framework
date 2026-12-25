@@ -11,6 +11,7 @@ Folder: the one the project names for its marketing, else `aidd_docs/marketing/`
 | `fiche-produit.md`, `faits.md`, `strategie.md` | the strategy skill | product, target, sourced facts, choices, program, tests |
 | `matiere.md` | main session | what can be told, by date: found, with its source, or said by the user, in their words |
 | `publications/<year>-S<week>.md` | writer, then main session for the states | the posts of one week |
+| `visuels/<year>-S<week>-<n>/` | the picture skill | the pictures of one post, in order, with their description |
 | `autorisations.md` | main session, on the user's explicit request | kinds of text that may be scheduled without waiting, with the date and the user's words |
 
 States of a text: `proposé`, `accepté`, `programmé`, `publié`, `refusé`.

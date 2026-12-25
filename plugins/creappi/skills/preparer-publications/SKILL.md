@@ -13,9 +13,12 @@ flowchart LR
   gather --> write["actions/03-write.md"]
   write --> review["actions/04-review.md"]
   review -->|"defect"| write
-  review --> deliver["actions/05-deliver.md"]
+  review --> illustrate["actions/05-illustrate.md"]
+  illustrate -->|"visual that cannot be made"| write
+  illustrate --> deliver["actions/06-deliver.md"]
   deliver <-->|"posts to accept"| user((user answers))
-  deliver -->|"correction"| write
+  deliver -->|"text to correct"| write
+  deliver -->|"visual to correct"| illustrate
   deliver --> done((texts accepted or left as proposals))
 ```
 
