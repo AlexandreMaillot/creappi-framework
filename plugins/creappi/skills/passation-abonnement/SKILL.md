@@ -26,7 +26,8 @@ Poster une liste d'étapes (checklist) au début et la tenir à jour. Écrire en
   - `passation-<projet>-<AAAA-MM-JJ>.zip`, qui contient un seul dossier du même nom ;
   - `fichiers-nouveaux-<projet>-<AAAA-MM-JJ>-1.zip`, `-2.zip`…, qui contiennent un dossier `fichiers-du-projet-<projet>/`, et `fichiers-transmis.md` (étape 11) ;
   - `taches-programmees-a-recreer-<projet>-<AAAA-MM-JJ>.md` (étape 6) ;
-  - `ce-qui-manque-et-a-faire-<projet>-<AAAA-MM-JJ>.md` (étape 10).
+  - `ce-qui-manque-et-a-faire-<projet>-<AAAA-MM-JJ>.md` (étape 10) ;
+  - `tout-<projet>-<AAAA-MM-JJ>-<i>-sur-<n>.zip`, qui regroupent tout ce qui précède pour le téléchargement (étape 13).
 - Ne jamais écraser ni supprimer un export d'une autre date. Seul `fichiers-transmis.md` est réécrit : il cumule tous les exports.
 
 ### 2. Mémoire du projet Claude
@@ -146,8 +147,9 @@ Les empreintes ignorent les métadonnées des images et des vidéos : le dossier
 ### 13. Zipper et livrer
 
 - Copier le dossier de travail, les deux Markdown compris, sous le nom `passation-<projet>-<AAAA-MM-JJ>/`, puis `zip -qr` de ce dossier vers le chemin de sortie. Vérifier la taille, l'intégrité (`unzip -tq`), et que le nom du projet est sur chaque zip et sur son dossier.
-- Copier aussi les deux Markdown à côté des zips : ils se téléchargent et se lisent sans rien décompresser.
-- Un message à l'utilisateur, les zips et les deux Markdown joints un par un (`attached_outputs`), qui dit : le contenu en une ligne par fichier, ce qu'il doit télécharger lui-même, le nombre de fils et de PR relevés, les cartes encore ouvertes, le nombre et le poids des zips de fichiers, ce qui a été écarté, et qu'il faut relancer l'export juste avant le changement si des fils travaillent encore.
+- Copier aussi les deux Markdown à côté des zips : ils se lisent sans rien décompresser.
+- Regrouper pour le téléchargement : ranger tous les fichiers de cet export, `fichiers-transmis.md` compris, dans le moins de zips possible, `tout-<projet>-<AAAA-MM-JJ>-<i>-sur-<n>.zip`, chacun sous 500 Mo (limite d'un fichier du dossier partagé). Le numéro 1 porte la passation et les Markdown. `zip -0 -j` : le contenu est déjà compressé. Vérifier par `unzip -tq` et que chaque fichier y est une seule fois. Un fichier de l'export refait ensuite : refaire le regroupement qui le porte.
+- Un message à l'utilisateur, les zips `tout-…` et les deux Markdown joints un par un (`attached_outputs`), qui dit : le contenu en une ligne par fichier, qu'il faut ouvrir les zips `tout-…` sur l'ordinateur puis joindre dans le nouveau projet ceux qu'ils contiennent, ce qu'il doit télécharger lui-même, le nombre de fils et de PR relevés, les cartes encore ouvertes, le nombre et le poids des zips de fichiers, ce qui a été écarté, et qu'il faut relancer l'export juste avant le changement si des fils travaillent encore.
 - Laisser le fil ouvert : l'utilisateur relira.
 
 ## Pièges
