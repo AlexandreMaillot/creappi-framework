@@ -1,11 +1,11 @@
 ---
 name: passation-abonnement
-description: Exporte tout ce qu'un projet Claude ne garde pas au changement d'abonnement (mémoire, instructions, fils, PR, tickets) dans un zip, avec une note pour tout reprendre ailleurs.
+description: Exporte ce qu'un projet Claude perd au changement d'abonnement, tâches programmées et pages comprises, quand l'utilisateur change de compte.
 ---
 
 # Passation d'un projet Claude vers un autre abonnement
 
-Quand on change d'abonnement Claude, le code (GitHub, GitLab) suit, mais pas la partie « projet » : instructions, mémoire du projet, fils, cartes de décision, fichiers du projet. Ce skill en fait un zip et une note « reprendre ». Il marche pour n'importe quel projet : il lit le dépôt, le tableau et la mémoire du projet courant, rien n'est écrit en dur.
+Quand on change d'abonnement Claude, le code (GitHub, GitLab) suit, mais pas la partie « projet » : instructions, mémoire du projet, fils, cartes de décision, tâches programmées, pages publiées, fichiers du projet. Ce skill en fait des zips avec une note « reprendre », et deux Markdown à télécharger à part : les tâches programmées à recréer, et ce qui manque avec ce que l'utilisateur doit faire. Il marche pour n'importe quel projet : il lit le dépôt, le tableau et la mémoire du projet courant, rien n'est écrit en dur.
 
 ## Quand le lancer
 
@@ -21,7 +21,12 @@ Poster une liste d'étapes (checklist) au début et la tenir à jour. Écrire en
 ### 1. Préparer le dossier
 
 - Dossier de travail hors des fichiers du projet, par exemple `/home/user/export/`, avec `memoire-projet-claude/`.
-- Sortie : `/mnt/project-files/passation/passation-<projet>-<AAAA-MM-JJ>.zip` (nom du projet en minuscules, sans espaces).
+- Sortie, dans `/mnt/project-files/passation/`, tout daté du jour (nom du projet en minuscules, sans espaces) :
+  - `passation-<projet>-<AAAA-MM-JJ>.zip` ;
+  - `fichiers-nouveaux-<AAAA-MM-JJ>-1.zip`, `-2.zip`… et `fichiers-transmis.md` (étape 10) ;
+  - `taches-programmees-a-recreer-<AAAA-MM-JJ>.md` (étape 6) ;
+  - `ce-qui-manque-et-a-faire-<AAAA-MM-JJ>.md` (étape 9).
+- Ne jamais écraser ni supprimer un export d'une autre date. Seul `fichiers-transmis.md` est réécrit : il cumule tous les exports.
 
 ### 2. Mémoire du projet Claude
 
@@ -51,33 +56,86 @@ Poster une liste d'étapes (checklist) au début et la tenir à jour. Écrire en
 - Écrire `pr-et-tickets.md` avec les liens.
 - Le tableau (GitHub Project) n'est pas lisible depuis le cloud : donner son lien, lu dans la mémoire ou `.claude/*.json` du dépôt.
 
-### 6. Note « reprendre »
+### 6. Tâches programmées
+
+Elles appartiennent au compte : aucune ne suit.
+
+- Charger l'outil qui liste les tâches programmées (`list_triggers`) par la recherche d'outils. Demander toutes celles du compte, pas seulement celles du projet, et suivre la pagination jusqu'au bout. Les tâches locales de l'application de bureau n'y sont pas : le dire. Sans cet outil, le dire aussi, et mettre la recopie à la main dans la liste de l'étape 9.
+- Écrire `taches-programmees-a-recreer-<AAAA-MM-JJ>.md` :
+  - un mode d'emploi : remettre d'abord la mémoire, les fichiers et les connecteurs, puis coller un message tout prêt qui demande de recréer les tâches une par une, sans les exécuter, puis couper les anciennes pour ne rien recevoir en double ;
+  - un tableau : numéro, nom, rythme en heure locale, état (active ou en pause), prochain passage, fil ou projet d'origine ;
+  - un tableau de ce qu'il faut avant chaque tâche : connecteurs, sites à autoriser, ordinateur allumé, fichiers et notes de mémoire lus ;
+  - ce qui sera à remplacer dans les consignes : adresses de pages publiées, identifiants de fils. Dire aussi ce qui ne change pas ;
+  - pour chaque tâche : horaire exact (cron et fuseau, ou date unique), modèle et dossier local s'il y en a, puis la consigne mot pour mot dans un bloc à quatre accents graves, car une consigne peut contenir elle-même des blocs à trois.
+- Une tâche en pause reste en pause. Une date unique déjà passée n'est pas à recréer.
+- Ne jamais recopier un jeton ou un indice de jeton renvoyé par l'outil.
+- Relire : autant de consignes que de tâches listées, texte identique à celui de l'outil.
+
+### 7. Pages publiées
+
+Elles restent dans l'ancien compte, et leur texte n'est souvent nulle part ailleurs.
+
+- `list_project_artifacts` pour les trouver toutes, puis les trier :
+  - source déjà dans les fichiers du projet ou dans le dépôt : un lien suffit ;
+  - texte sans autre copie : à copier en entier pour l'étape 9 ;
+  - page que l'utilisateur a déclarée confidentielle (instructions, mémoire ou consigne d'une tâche) : ne pas la copier, donner le lien et lui demander de la télécharger lui-même.
+- Document Claude Docs : l'exporter en `.docx` avec tous ses onglets, puis `pandoc -f docx -t gfm --wrap=none`. Le texte reste fidèle sans être retapé, ce que ne garantit pas une recopie à la main.
+- Page HTML : enregistrer sa source, ou en extraire le texte si c'est le texte qui compte.
+
+### 8. Note « reprendre »
 
 Écrire `REPRENDRE.md` :
 - ce qui suit tout seul (dépôt, mémoire versionnée du dépôt comme `aidd_docs/memory` ou `CLAUDE.md`, plugins d'un fork) et ce qui ne suit pas ;
-- étapes dans l'ordre : relancer l'export avant de partir, connecter GitHub et les plugins sur le nouveau compte, créer le projet et coller les instructions, remettre la mémoire (joindre le zip et demander « recopie chaque fichier de `memoire-projet-claude/` dans la mémoire du projet, au même nom, sans rien changer »), remettre les fichiers du projet, relier l'ordinateur ;
+- étapes dans l'ordre : relancer l'export avant de partir, connecter GitHub et les plugins sur le nouveau compte, créer le projet et coller les instructions, remettre la mémoire (joindre le zip et demander « recopie chaque fichier de `memoire-projet-claude/` dans la mémoire du projet, au même nom, sans rien changer »), rouvrir l'ancien projet de l'autre abonnement s'il existe (il a déjà les anciens fichiers) au lieu d'en créer un, décompresser les zips de fichiers nouveaux aux mêmes chemins et garder `fichiers-transmis.md` dans `passation/`, relier l'ordinateur, recréer les tâches programmées puis couper les anciennes ;
+- les dates des prochaines semaines à ne pas manquer (tâches, parutions, échéances) ;
 - un modèle de message pour relancer un fil, et un tableau « travail · branche · fichier de mémoire à lire · prochaine étape » ;
 - le contenu du zip.
 
 La mémoire versionnée du dépôt n'est pas copiée : un fichier de renvoi (`memoire-du-depot.md`) avec ses liens suffit.
 
-### 7. Fichiers du projet
+### 9. Ce qui manque et ce que l'utilisateur doit faire
 
-- `du -sh /mnt/project-files/` : s'ils existent, les mettre dans un second zip `fichiers-du-projet.zip` (en excluant `passation/`), à côté du premier. Ils ne suivent pas non plus.
+Écrire `ce-qui-manque-et-a-faire-<AAAA-MM-JJ>.md`, en trois parties :
 
-### 8. Aucun secret
+1. Ce que l'utilisateur doit faire, en cases à cocher et dans l'ordre : avant de partir, sur le nouveau compte, les actions avec une date limite, puis les réponses et validations que les fils attendent de lui (étape 4), avec le lien ou le fichier utile à chaque ligne.
+2. Ce qui manque dans les zips, en tableau « quoi, pourquoi, où le trouver » : conversations des fils, préférences personnelles, connexions, pages confidentielles, ce qui n'existe que sur son ordinateur.
+3. Le texte complet des pages sans autre copie (étape 7), avec un sommaire et le lien d'origine de chacune. Signaler en tête celles qu'une décision plus récente contredit, sans changer leur texte.
 
-- Avant de zipper : `grep -rniE 'ghp_|github_pat_|glpat-|sk-ant-|AIza|BEGIN (RSA|OPENSSH) PRIVATE KEY|password *[:=]'` sur le dossier et sur les fichiers du projet. Retirer toute ligne trouvée (remplacer par « [retiré] ») et le dire.
+### 10. Fichiers du projet (seulement les nouveaux) et skills personnels
+
+Ne jamais renvoyer un fichier que l'autre abonnement a déjà : l'envoi doit être court. La liste `fichiers-transmis.md` (une ligne par fichier : empreinte du contenu, chemin) dit ce qui a déjà été transmis, dans un sens ou dans l'autre.
+
+1. **Retrouver ce qui a été transmis** : `/mnt/project-files/passation/fichiers-transmis.md`. S'il manque, prendre les zips de fichiers des passations précédentes dans `passation/`. S'il n'y a ni l'un ni l'autre, c'est un premier export : le dire, tout part.
+2. **Écrire les exclusions** dans un fichier `motif | raison`, une par ligne, d'après les notes de chaque dossier : versions dépassées, brouillons, caches, copies, planches de travaux fusionnés, vidéos sources quand la version à publier est là, rendus qu'un script du projet refait. Vérifier que ce script existe avant d'écarter un rendu ; sinon l'écrire dans `REPRENDRE.md`.
+3. **Regarder le tri**, sans rien zipper :
+   ```bash
+   python3 -I <dossier du skill>/scripts/trier_fichiers.py /mnt/project-files/ \
+     --deja /mnt/project-files/passation/fichiers-transmis.md \
+     --exclure /home/user/exclure.txt --liste /home/user/export/fichiers-transmis.md
+   ```
+   `--deja` se répète et accepte aussi un ancien zip. Un dossier lourd et inattendu : l'ouvrir, puis compléter les exclusions.
+4. **Zipper** : la même commande avec `--zips /home/user/zips --nom fichiers-nouveaux-<AAAA-MM-JJ>`. Chaque zip fait au plus 180 Mo et s'ouvre seul. La liste est réécrite, avec les fichiers écartés et leur raison.
+5. Copier les zips dans `passation/`, la liste dans `passation/fichiers-transmis.md` (et elle part aussi dans le zip des notes), puis relire les copies (`cmp`).
+
+Les empreintes ignorent les métadonnées des images et des vidéos : le dossier du projet en ajoute à l'écriture, la taille d'un même fichier y change. Ne pas comparer par taille ni par date.
+
+- Copier dans `skills-personnels/`, dans le dossier de travail, les skills que l'utilisateur a créés sur son compte, s'ils sont lisibles dans la session. Ceux d'un plugin publié n'ont pas besoin de copie.
+
+### 11. Aucun secret
+
+- Avant de zipper : `grep -rniE 'ghp_|github_pat_|glpat-|sk-ant-|AIza|BEGIN (RSA|OPENSSH) PRIVATE KEY|password *[:=]'` sur le dossier, sur les fichiers du projet et sur les deux Markdown. Retirer toute ligne trouvée (remplacer par « [retiré] ») et le dire.
 - Ne jamais copier `.env`, `key.properties`, keystore, jetons.
 
-### 9. Zipper et livrer
+### 12. Zipper et livrer
 
-- `zip -qr` du dossier de travail vers le chemin de sortie, vérifier la taille.
-- Un message à l'utilisateur, zip joint (`attached_outputs`), qui dit : le contenu en une ligne par fichier, le nombre de fils et de PR relevés, les cartes encore ouvertes, et qu'il faut relancer l'export juste avant le changement si des fils travaillent encore.
+- `zip -qr` du dossier de travail vers le chemin de sortie, les deux Markdown compris. Vérifier la taille et l'intégrité (`unzip -tq`).
+- Copier aussi les deux Markdown à côté des zips : ils se téléchargent et se lisent sans rien décompresser.
+- Un message à l'utilisateur, les zips et les deux Markdown joints un par un (`attached_outputs`), qui dit : le contenu en une ligne par fichier, ce qu'il doit télécharger lui-même, le nombre de fils et de PR relevés, les cartes encore ouvertes, le nombre et le poids des zips de fichiers, ce qui a été écarté, et qu'il faut relancer l'export juste avant le changement si des fils travaillent encore.
 - Laisser le fil ouvert : l'utilisateur relira.
 
 ## Pièges
 
+- L'ancien projet garde les fichiers écartés : rien n'est supprimé, seulement pas renvoyé.
 - Les fils continuent de travailler pendant l'export : l'état des lieux est une photo, le dire.
 - Une session sur l'ordinateur de l'utilisateur (Remote Control) s'arrête avec l'ancien abonnement : le noter dans l'état des lieux.
-- Ne rien fusionner, pousser ni déplacer pendant l'export : c'est une lecture seule, sauf l'écriture du zip.
+- Ne rien fusionner, pousser ni déplacer pendant l'export : c'est une lecture seule, sauf l'écriture des fichiers de `passation/`. Aucune tâche programmée n'est créée, modifiée ni coupée.
