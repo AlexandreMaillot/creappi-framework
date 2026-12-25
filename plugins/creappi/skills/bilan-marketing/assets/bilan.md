@@ -8,9 +8,15 @@ Du {{debut}} au {{fin}}. {{verifie_ou_non}}
 
 ## Les essais
 
-| Essai | Prévu | Fait | On arrête si | On continue si | Obtenu | Verdict |
-| --- | --- | --- | --- | --- | --- | --- |
-| {{essai}} | {{actions_prevues}} | {{actions_faites}} | {{seuil_d_arret}} | {{seuil_de_reussite}} | {{resultat_et_source}} | {{verdict}} |
+| Essai | Publié sur prévu | On remplace si | On continue si | Obtenu | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| {{essai}} | {{publie_sur_prevu}} | {{seuil_bas}} | {{seuil_haut}} | {{resultat_et_source}} | {{verdict}} |
+
+## Les publications
+
+| Publication | Personnes touchées | Gardée ou partagée | Ce qui la distingue |
+| --- | --- | --- | --- |
+| {{premiere_phrase}} | {{personnes}} | {{gardee_partagee}} | {{difference}} |
 
 ## Où on perd les gens
 
@@ -24,12 +30,11 @@ Du {{debut}} au {{fin}}. {{verifie_ou_non}}
 
 ## Ce qu'on ne sait pas
 
-- {{inconnu}} : {{comment_le_compter}}
+- {{inconnu}} : {{ou_le_lire}}
 
 ## La décision
 
 {{proposee_ou_acceptee}}, {{date}} : {{decision}}
 
-- Ce qu'on fera, et les seuils : {{actions_et_seuils}}
-- Ce que ça coûte : {{temps_et_argent}}
+- Les essais du mois suivant, et leurs seuils : {{essais_et_seuils}}
 - Ce qu'on laisse : {{renoncement}}

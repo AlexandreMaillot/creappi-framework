@@ -16,5 +16,6 @@ Read only the networks of the week. Rhythms come from [Buffer](https://buffer.co
 
 - LinkedIn shows generic texts and automated comments to fewer people. Help from an AI is accepted when the voice and the point of view are the author's ([LinkedIn](https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin)).
 - Group or forum: read its rules first, and say who you are.
-- Email and direct message: only to people the law allows to contact, with an easy way to refuse.
+- Email: only to people the law allows to contact, with an easy way to refuse.
+- Video: the first second shows the subject, and the text on screen says it. Watch time decides who else sees it, according to [Metricool](https://metricool.com/social-media-algorithm), a tool seller.
 - Limit or rule not written here: check the network's own help page before writing.

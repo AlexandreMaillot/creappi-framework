@@ -17,7 +17,7 @@ Catch what would embarrass the user once published or decided.
 - Compare meaning as well as words: a hope written as a result, « plusieurs » from one case, a function planned written as ready.
 - Check that no person can be recognised without their agreement, and that nothing private is told.
 - Check the rules given for the network and for writing, one by one. Count characters with a tool when a limit exists.
-- Check that the text serves the trial it names, and that its effect can be counted.
+- Check that the text serves the test or goal it names, and that its effect can be counted.
 - Put a competitor's name in the text. If it still holds, say so.
 - For a report, do each calculation again from the raw figures, and check that each conclusion follows from the threshold written before.
 - Give the exact line, the reason and the shortest correction. Leave out taste, and rewrite nothing.

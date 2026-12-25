@@ -8,7 +8,7 @@ The reviewed week file.
 
 ## Process
 
-1. Show the user each text in full, with its network, day, visual and the question left if any.
+1. Show the user each text in full, with its network, day and visual.
 2. End the turn and wait for the user's answer.
    - Preference that will hold for the next weeks: add it to the product sheet.
    - Text refused: mark it as refused, with the reason.
@@ -18,7 +18,7 @@ The reviewed week file.
 4. Look for a publishing tool connected to the host.
    - Tool found: schedule the accepted texts at their day, word for word, then read them back and mark them as scheduled with their link.
    - No tool, network not connected, or limit reached: give the text ready to paste, and say so.
-   - Direct message, group or forum: the user sends it.
+   - Group or forum: give the text to the user as an option.
 5. Tell the user what is scheduled, what they must do themselves and on which day.
 6. Read [write](03-write.md) with the user's words, when they correct a text.
 

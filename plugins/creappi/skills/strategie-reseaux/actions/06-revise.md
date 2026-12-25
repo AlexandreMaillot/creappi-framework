@@ -1,22 +1,22 @@
-# 07 - Revise
+# 06 - Revise
 
 Correct an accepted strategy from what was learned, without starting again.
 
 ## Input
 
-The accepted strategy, and what is new: conversations, trial results, a change of product or market, a remark.
+The accepted strategy, and what is new: results, a change of product or market, a remark.
 
 ## Process
 
 1. Copy the strategy into the archive named in [contrat.md](../references/contrat.md), under its date.
-2. Compare each trial that ended with the result written before it.
+2. Compare each test that ended with the result written before it.
    - Monthly report with a decision accepted by the user: take its verdicts and that decision, and skip the comparison.
-   - Trial under its stop threshold: propose to stop it.
-   - Trial over its success threshold: propose to do more of it, and stop another one.
-   - Trial not carried out as planned: say so, and draw no conclusion on the channel.
+   - Test under its stop threshold: propose to replace it.
+   - Test over its success threshold: propose to do more of it, and drop the weakest.
+   - Posts not published as planned: say so, and draw no conclusion on the network.
 3. Find the first choice that what is new touches.
    - Nothing touched: tell the user the strategy holds and why, then stop.
-4. Read that step, [listen](02-listen.md), [investigate](03-investigate.md) or [decide](04-decide.md), then follow the ones after it.
+4. Read that step, [investigate](02-investigate.md) or [decide](03-decide.md), then follow the ones after it.
 
 ## Output
 

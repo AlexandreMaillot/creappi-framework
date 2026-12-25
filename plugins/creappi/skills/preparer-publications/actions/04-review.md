@@ -4,7 +4,7 @@ Have each text checked by someone who did not write it.
 
 ## Input
 
-The week file, the product sheet, the strategy and the material file.
+The week file, the product sheet, the strategy, the facts and the material file.
 
 ## Process
 
@@ -12,7 +12,7 @@ The week file, the product sheet, the strategy and the material file.
 2. Read its verdict for each text.
    - To correct, first or second time: return to [write](03-write.md) with its lines.
    - To correct, third time: drop the text when a fact is wrong, else keep it with its defect named.
-   - Fact that only the user can confirm: keep it as a question for the user.
+   - Fact that only the user can confirm: have the text corrected so that it does without it.
 3. Read [deliver](05-deliver.md).
 
 ## Output

@@ -1,6 +1,6 @@
 # 03 - Propose
 
-Choose the one decision the results call for.
+Choose what changes next month.
 
 ## Input
 
@@ -9,14 +9,15 @@ The report without its decision.
 ## Process
 
 1. Choose the decision that matters most, in this order.
-   - Obstacle or hypothesis that breaks the strategy: deal with it before any new trial.
-   - Channel that works: do more of it, and name what stops to free the time.
-   - No channel works: talk to customers again before trying another channel.
-   - Result unknown: count one named thing from tomorrow.
-2. Add to the same decision what each trial `on ne sait pas` becomes, finished or cancelled.
-3. Write it in the report as proposed, with its number of actions, its thresholds, the date of the next look, what it costs and what it gives up.
-   - Time said to be freed: count only the hours not spent yet.
-4. Read [check](04-check.md).
+   - People come but something stops them on the page or in the product: repair it first.
+   - Subject or format that works: do more of it, and name what it replaces.
+   - Nothing works: change the first lines and the format before the subject, and the subject before the network.
+   - Result unknown: name the one figure to connect or to read.
+2. Add what each test `on ne sait pas` becomes, continued or cancelled, and the tests of next month with their thresholds.
+3. Write it in the report as proposed, with the date of the next look and what it gives up.
+4. Check that agents can carry it out alone.
+   - Part that needs a meeting, a call or the user on camera: move it to the optional ideas.
+5. Read [check](04-check.md).
 
 ## Output
 

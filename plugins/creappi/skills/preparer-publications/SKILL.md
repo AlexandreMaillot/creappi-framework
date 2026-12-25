@@ -1,6 +1,6 @@
 ---
 name: preparer-publications
-description: Writes the week's posts and messages of an accepted marketing strategy through two expert agents, when the user wants to publish or prepare the week.
+description: Writes the week's posts of an accepted social media strategy through two expert agents, when the user wants to publish or prepare the week.
 ---
 
 # Préparer les publications de la semaine
@@ -10,13 +10,11 @@ flowchart LR
   entry([week to prepare]) --> prepare["actions/01-prepare.md"]
   prepare -->|"no accepted strategy"| stopped((strategy first))
   prepare --> gather["actions/02-gather.md"]
-  gather <-->|"what happened this week"| user((user answers))
-  gather -->|"nothing true to tell"| empty((week left empty))
   gather --> write["actions/03-write.md"]
   write --> review["actions/04-review.md"]
   review -->|"defect"| write
   review --> deliver["actions/05-deliver.md"]
-  deliver <-->|"texts to accept"| user
+  deliver <-->|"posts to accept"| user((user answers))
   deliver -->|"correction"| write
   deliver --> done((texts accepted or left as proposals))
 ```
@@ -24,7 +22,8 @@ flowchart LR
 ## Transversal rules
 
 - Take the product, voice, facts and networks from the project where the skill runs, never from this skill or another project.
-- Serve the trials of the strategy, and prepare nothing for a channel it leaves out.
+- Follow the program of the strategy, and prepare nothing for a network it leaves out.
+- Find the material yourself, and take what the user tells as a bonus, never as a condition.
 - Call one agent to write and another to review, and never do their work in the main session.
 - Give the reviewer the files, never your opinion or the writer's reasons.
 - Send a text back at most twice, then drop it or show it with its defect named.

@@ -8,11 +8,10 @@ Folder: the one the project names for its marketing, else `aidd_docs/marketing/`
 
 | Path in the folder | Written by | Holds |
 | --- | --- | --- |
-| `fiche-produit.md` | main session | product, customers, prices, proofs, means, what blocks a customer |
-| `conversations.md` | main session | what customers said, by role, their exact words |
-| `entretien.md` | main session | interview guide for the user |
-| `faits.md` | investigator | alternatives, groups of customers, places, words, one source per fact |
-| `strategie.md` | strategist | the choices, in two pages |
+| `fiche-produit.md` | main session | product, customers, prices, proofs, means, what stops a visitor |
+| `conversations.md` | the user, optional | what customers said, by role, their exact words |
+| `faits.md` | investigator | target, networks, other accounts, calendar, one source per fact |
+| `strategie.md` | strategist | the choices and the program of the month, in three pages |
 | `avis.md` | critic | defects, corrections, verdict |
 | `archives/<date>-strategie.md`, `archives/<date>-avis-<n>.md` | main session | each strategy and opinion replaced |
 
