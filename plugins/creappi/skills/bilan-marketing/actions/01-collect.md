@@ -15,7 +15,8 @@ The marketing folder named in [contrat.md](../references/contrat.md), and the pe
    - Post the tool shows as sent: mark it as `publié` in its week.
    - No week file: say what was published from the tool.
    - Figure no tool gives: mark it as `inconnu`, name where the user can read it, and go on.
-4. Read the comments the tools show, and keep the questions and words that come back, without names.
+4. Read the remarks file, and keep the objections, questions and words that come back, without names.
+   - No remarks file: read the comments the tools show.
 5. Write every figure in the raw figures file, with its source and date.
 6. Read [compare](02-compare.md).
 

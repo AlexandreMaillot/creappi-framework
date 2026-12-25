@@ -16,7 +16,9 @@ The marketing folder named in [contrat.md](../references/contrat.md), and the us
 4. Compare the networks of the strategy with the channels connected to the publishing tool.
    - Network not connected, or no tool: note that its texts will be given ready to paste.
 5. Compare the number of posts of a week with the limit of the tool's plan.
-6. Read [install](02-install.md).
+6. Check whether a connected tool gives the text or the number of the comments.
+   - None: leave the run of the comments out.
+7. Read [install](02-install.md).
 
 ## Output
 
