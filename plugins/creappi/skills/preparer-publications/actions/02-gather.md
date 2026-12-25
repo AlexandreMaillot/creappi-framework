@@ -8,7 +8,8 @@ The list of posts, and the material file.
 
 ## Process
 
-1. Read what the user said or dropped in the material file since the last week.
+1. Read what was added to the material file since the last week, by the user or from the comments.
+   - Question asked by several people: prefer it, when it fits a subject planned.
 2. Search the project for what changed: functions delivered, screens, videos, figures, documents.
 3. Look for the rest yourself, on the web and in the facts file: a useful answer to a question the target asks, a surprising figure with its source, a date or season that matters this week.
 4. Give each post one piece of true material, with its source.

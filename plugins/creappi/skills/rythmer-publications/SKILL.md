@@ -28,7 +28,7 @@ flowchart LR
 
 ## Transversal rules
 
-- Leave the writing of the posts, their pictures and the review to the skills the host lists for them, with their own waits.
+- Leave the writing of the posts, their pictures, the review and the reading of the comments to the skills the host lists for them, with their own waits.
 - Create, change or remove a scheduled task only with the user's agreement, except the pause of [adjust](actions/06-adjust.md).
 - Extend what is sent alone only with the user's own words, never because time has passed or nobody answered.
 - Run nothing twice: read what the files and the publishing tool already hold before preparing or scheduling.
