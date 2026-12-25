@@ -1,0 +1,25 @@
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; overflow: hidden; background: var(--fond); color: var(--texte); font-family: TutoTexte, sans-serif; }
+#panneau { position: absolute; overflow: hidden; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 2px color-mix(in srgb, var(--texte) 16%, transparent), 0 24px 70px rgb(0 0 0 / 45%); }
+#ecran { display: block; }
+#viseur { position: absolute; border: 5px solid var(--accent); border-radius: 16px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--fond) 65%, transparent); }
+#onde { position: absolute; width: 130px; height: 130px; margin: -65px; border-radius: 50%; border: 8px solid var(--accent); background: color-mix(in srgb, var(--accent) 30%, transparent); }
+#curseur { position: absolute; width: 58px; margin: -4px 0 0 -7px; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 60%)); transform-origin: 7px 4px; }
+#curseur path { fill: #fff; stroke: #111; stroke-width: 2.4; stroke-linejoin: round; }
+#bandeau { position: absolute; display: flex; align-items: center; gap: 26px; }
+#numero { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--accent); color: var(--surAccent); font: 700 50px TutoTitre, sans-serif; }
+#phrase { font: 700 52px/1.12 TutoTitre, sans-serif; text-wrap: balance; }
+#points { flex: none; display: flex; gap: 12px; margin-left: auto; }
+#points i { width: 16px; height: 16px; border-radius: 8px; background: color-mix(in srgb, var(--texte) 26%, transparent); }
+#points i.fait { background: var(--accent); }
+#points i.encours { width: 46px; background: var(--accent); }
+section { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding: 0 9%; }
+#ouverture { background: color-mix(in srgb, var(--fond) 66%, transparent); text-align: center; }
+#recap { background: var(--fond); }
+h1 { font: 700 108px/1.08 TutoTitre, sans-serif; text-wrap: balance; }
+h2 { font: 700 72px TutoTitre, sans-serif; }
+ol { display: grid; gap: 26px; padding: 0; list-style: none; }
+li { display: flex; align-items: center; gap: 24px; font-size: 48px; font-weight: 600; }
+li b { flex: none; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: var(--accent); color: var(--surAccent); font: 700 38px TutoTitre, sans-serif; }
+.logo { height: 92px; }
+.logo:not([src]) { display: none; }
