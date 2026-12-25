@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "creappi",
-  "version": "0.11.0",
-  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, make and animate 3D models through seven expert agents, decide a marketing strategy through three expert agents, export a Claude project before a subscription change. Project values come from .claude/creappi.json.",
+  "version": "0.12.0",
+  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, make and animate 3D models through seven expert agents, decide a marketing strategy, prepare the texts of the week and review the month through five expert agents, export a Claude project before a subscription change. Project values come from .claude/creappi.json.",
   "author": {
     "name": "Alexandre Maillot",
     "url": "https://github.com/AlexandreMaillot"
@@ -19,7 +19,9 @@
     "./skills/passation-abonnement",
     "./skills/creer-video",
     "./skills/creer-3d",
-    "./skills/strategie-marketing"
+    "./skills/strategie-marketing",
+    "./skills/preparer-publications",
+    "./skills/bilan-marketing"
   ],
   "agents": [
     "./agents/video-concept.md",
@@ -34,7 +36,9 @@
     "./agents/modele-rendu.md",
     "./agents/marketing-enquete.md",
     "./agents/marketing-strategie.md",
-    "./agents/marketing-critique.md"
+    "./agents/marketing-critique.md",
+    "./agents/marketing-redaction.md",
+    "./agents/marketing-relecture.md"
   ],
   "keywords": [
     "epic",

@@ -10,6 +10,7 @@ The accepted strategy, and what is new: conversations, trial results, a change o
 
 1. Copy the strategy into the archive named in [contrat.md](../references/contrat.md), under its date.
 2. Compare each trial that ended with the result written before it.
+   - Monthly report with a decision accepted by the user: take its verdicts and that decision, and skip the comparison.
    - Trial under its stop threshold: propose to stop it.
    - Trial over its success threshold: propose to do more of it, and stop another one.
    - Trial not carried out as planned: say so, and draw no conclusion on the channel.
