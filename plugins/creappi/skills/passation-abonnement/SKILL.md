@@ -21,11 +21,12 @@ Poster une liste d'étapes (checklist) au début et la tenir à jour. Écrire en
 ### 1. Préparer le dossier
 
 - Dossier de travail hors des fichiers du projet, par exemple `/home/user/export/`, avec `memoire-projet-claude/`.
-- Sortie, dans `/mnt/project-files/passation/`, tout daté du jour (nom du projet en minuscules, sans espaces) :
-  - `passation-<projet>-<AAAA-MM-JJ>.zip` ;
-  - `fichiers-nouveaux-<AAAA-MM-JJ>-1.zip`, `-2.zip`… et `fichiers-transmis.md` (étape 10) ;
-  - `taches-programmees-a-recreer-<AAAA-MM-JJ>.md` (étape 6) ;
-  - `ce-qui-manque-et-a-faire-<AAAA-MM-JJ>.md` (étape 9).
+- **Le nom du projet est sur chaque zip**, dans le nom du fichier et dans le dossier qu'il contient : l'utilisateur télécharge les exports de plusieurs projets au même endroit. `<projet>` = ce nom, en minuscules, sans accents ni espaces.
+- Sortie, dans `/mnt/project-files/passation/`, tout daté du jour :
+  - `passation-<projet>-<AAAA-MM-JJ>.zip`, qui contient un seul dossier du même nom ;
+  - `fichiers-nouveaux-<projet>-<AAAA-MM-JJ>-1.zip`, `-2.zip`…, qui contiennent un dossier `fichiers-du-projet-<projet>/`, et `fichiers-transmis.md` (étape 10) ;
+  - `taches-programmees-a-recreer-<projet>-<AAAA-MM-JJ>.md` (étape 6) ;
+  - `ce-qui-manque-et-a-faire-<projet>-<AAAA-MM-JJ>.md` (étape 9).
 - Ne jamais écraser ni supprimer un export d'une autre date. Seul `fichiers-transmis.md` est réécrit : il cumule tous les exports.
 
 ### 2. Mémoire du projet Claude
@@ -61,7 +62,7 @@ Poster une liste d'étapes (checklist) au début et la tenir à jour. Écrire en
 Elles appartiennent au compte : aucune ne suit.
 
 - Charger l'outil qui liste les tâches programmées (`list_triggers`) par la recherche d'outils. Demander toutes celles du compte, pas seulement celles du projet, et suivre la pagination jusqu'au bout. Les tâches locales de l'application de bureau n'y sont pas : le dire. Sans cet outil, le dire aussi, et mettre la recopie à la main dans la liste de l'étape 9.
-- Écrire `taches-programmees-a-recreer-<AAAA-MM-JJ>.md` :
+- Écrire `taches-programmees-a-recreer-<projet>-<AAAA-MM-JJ>.md` :
   - un mode d'emploi : remettre d'abord la mémoire, les fichiers et les connecteurs, puis coller un message tout prêt qui demande de recréer les tâches une par une, sans les exécuter, puis couper les anciennes pour ne rien recevoir en double ;
   - un tableau : numéro, nom, rythme en heure locale, état (active ou en pause), prochain passage, fil ou projet d'origine ;
   - un tableau de ce qu'il faut avant chaque tâche : connecteurs, sites à autoriser, ordinateur allumé, fichiers et notes de mémoire lus ;
@@ -86,7 +87,7 @@ Elles restent dans l'ancien compte, et leur texte n'est souvent nulle part aille
 
 Écrire `REPRENDRE.md` :
 - ce qui suit tout seul (dépôt, mémoire versionnée du dépôt comme `aidd_docs/memory` ou `CLAUDE.md`, plugins d'un fork) et ce qui ne suit pas ;
-- étapes dans l'ordre : relancer l'export avant de partir, connecter GitHub et les plugins sur le nouveau compte, créer le projet et coller les instructions, remettre la mémoire (joindre le zip et demander « recopie chaque fichier de `memoire-projet-claude/` dans la mémoire du projet, au même nom, sans rien changer »), rouvrir l'ancien projet de l'autre abonnement s'il existe (il a déjà les anciens fichiers) au lieu d'en créer un, décompresser les zips de fichiers nouveaux aux mêmes chemins et garder `fichiers-transmis.md` dans `passation/`, relier l'ordinateur, recréer les tâches programmées puis couper les anciennes ;
+- étapes dans l'ordre : relancer l'export avant de partir, connecter GitHub et les plugins sur le nouveau compte, créer le projet et coller les instructions, remettre la mémoire (joindre le zip et demander « recopie chaque fichier de `memoire-projet-claude/` dans la mémoire du projet, au même nom, sans rien changer »), rouvrir l'ancien projet de l'autre abonnement s'il existe (il a déjà les anciens fichiers) au lieu d'en créer un, décompresser les zips de fichiers nouveaux et remettre le contenu de `fichiers-du-projet-<projet>/` (pas le dossier lui-même) dans `/mnt/project-files/`, aux mêmes chemins, et garder `fichiers-transmis.md` dans `passation/`, relier l'ordinateur, recréer les tâches programmées puis couper les anciennes ;
 - les dates des prochaines semaines à ne pas manquer (tâches, parutions, échéances) ;
 - un modèle de message pour relancer un fil, et un tableau « travail · branche · fichier de mémoire à lire · prochaine étape » ;
 - le contenu du zip.
@@ -95,7 +96,7 @@ La mémoire versionnée du dépôt n'est pas copiée : un fichier de renvoi (`me
 
 ### 9. Ce qui manque et ce que l'utilisateur doit faire
 
-Écrire `ce-qui-manque-et-a-faire-<AAAA-MM-JJ>.md`, en trois parties :
+Écrire `ce-qui-manque-et-a-faire-<projet>-<AAAA-MM-JJ>.md`, en trois parties :
 
 1. Ce que l'utilisateur doit faire, en cases à cocher et dans l'ordre : avant de partir, sur le nouveau compte, les actions avec une date limite, puis les réponses et validations que les fils attendent de lui (étape 4), avec le lien ou le fichier utile à chaque ligne.
 2. Ce qui manque dans les zips, en tableau « quoi, pourquoi, où le trouver » : conversations des fils, préférences personnelles, connexions, pages confidentielles, ce qui n'existe que sur son ordinateur.
@@ -114,7 +115,7 @@ Ne jamais renvoyer un fichier que l'autre abonnement a déjà : l'envoi doit êt
      --exclure /home/user/exclure.txt --liste /home/user/export/fichiers-transmis.md
    ```
    `--deja` se répète et accepte aussi un ancien zip. Un dossier lourd et inattendu : l'ouvrir, puis compléter les exclusions.
-4. **Zipper** : la même commande avec `--zips /home/user/zips --nom fichiers-nouveaux-<AAAA-MM-JJ>`. Chaque zip fait au plus 180 Mo et s'ouvre seul. La liste est réécrite, avec les fichiers écartés et leur raison.
+4. **Zipper** : la même commande avec `--zips /home/user/zips --projet <projet>`. Chaque zip fait au plus 180 Mo et s'ouvre seul. La liste est réécrite, avec les fichiers écartés et leur raison.
 5. Copier les zips dans `passation/`, la liste dans `passation/fichiers-transmis.md` (et elle part aussi dans le zip des notes), puis relire les copies (`cmp`).
 
 Les empreintes ignorent les métadonnées des images et des vidéos : le dossier du projet en ajoute à l'écriture, la taille d'un même fichier y change. Ne pas comparer par taille ni par date.
@@ -128,7 +129,7 @@ Les empreintes ignorent les métadonnées des images et des vidéos : le dossier
 
 ### 12. Zipper et livrer
 
-- `zip -qr` du dossier de travail vers le chemin de sortie, les deux Markdown compris. Vérifier la taille et l'intégrité (`unzip -tq`).
+- Copier le dossier de travail, les deux Markdown compris, sous le nom `passation-<projet>-<AAAA-MM-JJ>/`, puis `zip -qr` de ce dossier vers le chemin de sortie. Vérifier la taille, l'intégrité (`unzip -tq`), et que le nom du projet est sur chaque zip et sur son dossier.
 - Copier aussi les deux Markdown à côté des zips : ils se téléchargent et se lisent sans rien décompresser.
 - Un message à l'utilisateur, les zips et les deux Markdown joints un par un (`attached_outputs`), qui dit : le contenu en une ligne par fichier, ce qu'il doit télécharger lui-même, le nombre de fils et de PR relevés, les cartes encore ouvertes, le nombre et le poids des zips de fichiers, ce qui a été écarté, et qu'il faut relancer l'export juste avant le changement si des fils travaillent encore.
 - Laisser le fil ouvert : l'utilisateur relira.
