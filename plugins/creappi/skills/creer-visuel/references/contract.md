@@ -20,7 +20,7 @@ The brand sheet is the project's `marque-video.md` or `brand-video.md` when it e
 | File | Written by | Holds |
 | --- | --- | --- |
 | `demande.md` | main session | network, format, person who sees it, what they must understand, then per picture: exact words, scene, source |
-| `sources/` | main session | real screens and figures |
+| `sources/` | main session | real screens, photos and figures |
 | `page.html` | the one who draws | the pictures, before rendering |
 | `1.png`, `2.png`… | `rendre_visuel.mjs` | the pictures to publish, in order |
 | `telephone-1.png`… | `rendre_visuel.mjs` | each picture at the width of a phone |

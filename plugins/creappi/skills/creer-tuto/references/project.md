@@ -17,7 +17,7 @@ Look for `marque-video.md` or `brand-video.md` in the project, outside dependenc
 | Polices et logo | chemins |
 | Musique des tutos | chemin, ou comment la composer |
 | Environnement filmé | comment le démarrer, adresse, compte de test |
-| Données montrées | salle, personnes et valeurs inventées |
+| Données montrées | lieux, personnes et valeurs inventés |
 | À cacher | bandeaux de test, versions, adresses |
 | Dossier de livraison | chemin, si le projet en a un |
 ```

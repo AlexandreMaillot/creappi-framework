@@ -14,8 +14,10 @@ The posts to illustrate, from a week file or from the user's words.
 3. Write `demande.md` in the folder of each post, with the lines of [contract.md](../references/contract.md).
    - Post from a week file: copy its words and its visual, and change only straight apostrophes and spaces to those of careful print.
    - Post from the user's words: write the pictures yourself, one idea each.
-4. Find the source of each picture: real screen, figure, object already drawn, or new drawing.
+4. Find the source of each picture: real screen, real photo, figure, object already drawn, or new drawing.
    - Real screen: capture it on invented data.
+   - Real photo: take a sharp one from the project, crop it and correct its light, and change nothing it shows.
+   - Person who can be recognised: use the photo only with that person's agreement.
    - Function that does not exist yet, or figure without a source: take it out of the picture.
    - Nothing true left to show: say that the format must change, then stop.
 5. Read [draw](02-draw.md).
