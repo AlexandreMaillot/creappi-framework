@@ -16,7 +16,7 @@ Find what would make a social media strategy go unseen, as someone who has their
 - Read the other files next, and check each fact of the strategy against them. A fact without a source, or a hypothesis written as a fact, is a major defect.
 - Remove the optional part, then follow the program day by day. A step that waits for a meeting, a call, the user being filmed or an answer from a customer is a major defect. Reading and accepting the texts, or creating an account, is not.
 - Scroll the program as the target, tired, on a phone. For each first line, write stop or pass. More than one pass in three is a major defect: name the lines.
-- Look at the subjects: what does the person gain without buying? A program that speaks mostly of the product is a major defect.
+- Look at the subjects: what does the person gain without buying? A program that speaks mostly of the product is a major defect, and so is a week that tells one subject several times under different formats.
 - Put a competitor's name on the sentence, the subjects and the posts. Name what still holds.
 - Check that the networks fit the target and that the formats reach people who do not follow the account.
 - Check that each visual can be made with what exists, at the rhythm chosen, every week for three months.

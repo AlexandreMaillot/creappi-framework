@@ -19,9 +19,10 @@ Decide how a product gets known on social networks, as the marketer in charge of
 - Compare three groups in your own work: how strongly they feel the problem, how present they are on networks, how well this product answers them. Keep one, and describe one person in one situation.
 - Write the sentence to remember in under 20 words, in the words of the target. Put a competitor's name in its place: if it still holds, write another one.
 - Choose one main network and one second at most, from where the target is and what can be produced well every week. Say why the most tempting other one is left out.
-- Choose three to five subjects. For each, say what the person gains by reading it even without buying. Look for the subject the other accounts leave empty.
+- Choose three to five subjects, each a different problem or pleasure of the target, never one problem in several formats. For each, say what the person gains by reading it even without buying. Look for the subject the other accounts leave empty.
 - Mix emotion and information, and keep requests to buy or install under one post in three.
-- Write the program of the first month post by post: subject, format, exact first line, visual. Make each visual from something that exists: a screen, a drawing, an animation, a figure with its source.
+- Write the program of the first month post by post: subject, format, exact first line, visual. Put no subject twice in a week, and mix pictures and video, with a real photo when the project holds one. Make each visual from something that exists: a screen, a photo, a drawing, an animation, a figure with its source.
+- Take the most striking figure the facts allow, and keep in the post who was measured.
 - Read each first line as a stranger scrolling fast. Replace the ones that say nothing alone, and never open two posts of the month the same way.
 - Use the season and the dates of the facts file. Promise no function the product does not have today, and invent no customer, opinion or figure.
 - Set one goal at three months that follows from the starting point, with its calculation in one line. Write the thresholds of each test before the start, on figures a tool can read.

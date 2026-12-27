@@ -15,6 +15,7 @@ Bring back the facts a marketing choice needs, each one with a source that says 
 - Read the product sheet and every file the brief names before searching. Search only for the questions of the brief.
 - Open each page you cite. A search result or a summary is not a source.
 - Look for what customers do today: products of the same kind, a tool made for something else, a person, paper, doing nothing. Give what each costs in money and time.
+- For a figure meant to strike, compare several periods and measures, and bring back the strongest one that is solid, with who was measured, where and when.
 - Read the reviews, forums and groups where users speak freely. Quote their exact words on what annoys them, without their name.
 - Take a price, a figure or a feature from its owner or an official body first, with the date of the page. Treat what a company says of itself as a claim.
 - Describe each group of customers by what they do and how many they are, then where they meet and whom they listen to.

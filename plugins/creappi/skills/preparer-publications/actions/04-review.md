@@ -13,7 +13,7 @@ The week file, the product sheet, the strategy, the facts and the material file.
    - To correct, first or second time: return to [write](03-write.md) with its lines.
    - To correct, third time: drop the text when a fact is wrong, else keep it with its defect named.
    - Fact that only the user can confirm: have the text corrected so that it does without it.
-3. Read [deliver](05-deliver.md).
+3. Read [illustrate](05-illustrate.md).
 
 ## Output
 

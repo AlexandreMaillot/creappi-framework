@@ -9,14 +9,18 @@ description: Writes the week's posts of an accepted social media strategy throug
 flowchart LR
   entry([week to prepare]) --> prepare["actions/01-prepare.md"]
   prepare -->|"no accepted strategy"| stopped((strategy first))
+  prepare -->|"week already written"| deliver
   prepare --> gather["actions/02-gather.md"]
   gather --> write["actions/03-write.md"]
   write --> review["actions/04-review.md"]
   review -->|"defect"| write
-  review --> deliver["actions/05-deliver.md"]
+  review --> illustrate["actions/05-illustrate.md"]
+  illustrate -->|"visual that cannot be made"| write
+  illustrate --> deliver["actions/06-deliver.md"]
   deliver <-->|"posts to accept"| user((user answers))
-  deliver -->|"correction"| write
-  deliver --> done((texts accepted or left as proposals))
+  deliver -->|"text to correct"| write
+  deliver -->|"visual to correct"| illustrate
+  deliver --> done((texts scheduled, accepted or left as proposals))
 ```
 
 ## Transversal rules
@@ -30,4 +34,4 @@ flowchart LR
 - Keep the model written in each agent's file, unless the user names another one.
 - If the host does not list an agent, call a general agent with that model and have it follow the agent's file.
 - Give the agents absolute paths to the files and references.
-- Publish, schedule or send nothing whose exact text the user has not accepted.
+- Publish, schedule or send only a text whose exact words the user accepted, or that their permissions file allows.

@@ -38,7 +38,7 @@ Pas pour l'instant : {{reseaux_ecartes}} ({{raison}})
 
 | Semaine | Publication | Sujet et format | Première phrase | Visuel, fait à partir de quoi |
 | --- | --- | --- | --- | --- |
-| {{semaine}} | {{numero}} | {{sujet_et_format}} | {{accroche}} | {{visuel_et_source}} |
+| {{semaine}} | {{numero}} | {{sujet}}, {{image_video_ou_photo}} | {{accroche}} | {{visuel_et_source}} |
 
 ## Objectif
 

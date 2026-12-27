@@ -29,7 +29,7 @@
 - Temps par semaine : {{heures}}
 - Argent par mois : {{budget}}
 - Comptes ouverts, avec leur nombre d'abonnés : {{comptes}}
-- Images, vidéos et écrans disponibles : {{visuels}}
+- Photos, images, vidéos et écrans disponibles : {{visuels}}
 - Ce que l'on refuse de faire : {{refus}}
 
 ## Ce qui arrête un visiteur venu d'un réseau
