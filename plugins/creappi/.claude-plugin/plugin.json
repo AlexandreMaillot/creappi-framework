@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "creappi",
-  "version": "0.23.0",
-  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, make a tutorial from the real screens through four expert agents, make and animate 3D models through seven expert agents, decide a social media strategy, write the posts of the week and review the month through five expert agents, draw the pictures of the posts through two expert agents, prepare the posts and the review on a schedule, report what people say in the comments, export a Claude project and its cloud environment before a subscription change. Project values come from .claude/creappi.json.",
+  "version": "0.24.0",
+  "description": "Créapp-i workflows shared by every project: start a new client project step by step, create the base of a Flutter app and its API, prepare a GitHub Epic, deploy a Flutter app to testers, sync and publish shared rules, open the GitHub Project board, run and try an app on the Android emulator (Mac only), make a video through three expert agents, make a tutorial from the real screens through four expert agents, make and animate 3D models through seven expert agents, decide a social media strategy, write the posts of the week and review the month through five expert agents, draw the pictures of the posts through two expert agents, prepare the posts and the review on a schedule, report what people say in the comments, make a website easy to find on Google through two expert agents and a measuring script, export a Claude project and its cloud environment before a subscription change. Project values come from .claude/creappi.json.",
   "author": {
     "name": "Alexandre Maillot",
     "url": "https://github.com/AlexandreMaillot"
@@ -25,7 +25,8 @@
     "./skills/creer-visuel",
     "./skills/bilan-marketing",
     "./skills/rythmer-publications",
-    "./skills/ecouter-commentaires"
+    "./skills/ecouter-commentaires",
+    "./skills/referencer-site"
   ],
   "agents": [
     "./agents/video-concept.md",
@@ -48,7 +49,9 @@
     "./agents/marketing-redaction.md",
     "./agents/marketing-relecture.md",
     "./agents/visuel-dessin.md",
-    "./agents/visuel-critique.md"
+    "./agents/visuel-critique.md",
+    "./agents/seo-expert.md",
+    "./agents/seo-critique.md"
   ],
   "keywords": [
     "epic",
@@ -64,6 +67,7 @@
     "video",
     "tutorial",
     "3d",
-    "marketing"
+    "marketing",
+    "seo"
   ]
 }
