@@ -10,7 +10,7 @@ Get the animated shots, checked one by one.
 
 1. Call the `video-plans` agent with these paths.
    - `brief.md` and `concept.md`.
-   - [contract.md](../references/contract.md), [formats.md](../references/formats.md) and the project's brand sheet.
+   - [contract.md](../references/contract.md), [formats.md](../references/formats.md), [look.md](../references/look.md) and the project's brand sheet.
    - `scripts/rendre_plan.mjs` and `scripts/planche_plans.mjs`.
    - The folder `plans/` to write.
 2. Look at the contact sheet and at the check report of every shot.
