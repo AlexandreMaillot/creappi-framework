@@ -20,6 +20,7 @@ Which files pass from one agent to the next, and their exact form.
 | `voix/*` | the user | recordings, left unchanged |
 | `montage/monter.*` | edit | script that joins the shots and mixes the sound |
 | `montage/son/` | edit | music and effects |
+| `montage/son/sources.md` | edit | source and licence of each sound, per [sound.md](sound.md) |
 | `montage/<slug>-<format>.mp4` | edit | final video |
 
 Shared folder: the one the brand sheet names, else `/mnt/project-files/videos/<slug>/` when `/mnt/project-files/` exists, else `~/Movies/<slug>/`. The main session copies there everything above except the rendered shots.

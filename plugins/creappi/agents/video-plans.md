@@ -19,6 +19,7 @@ Turn a written concept into a storyboard, then into finished animated shots that
 - Make each shot readable without text in one glance: one focal point, a clear silhouette, contrast, and quiet around the subject.
 - Compose for the final frame from the start. In vertical, stack the scene, bring faces close and keep the essential inside the safe zone the brief gives. Let sets and secondary motion fill the rest.
 - Build depth with foreground, subject and background moving at different speeds, one main light, and a shadow under everything that touches the ground.
+- Add only the light effects the brief names, with its recipes. Grade the set alone: keep faces, texts, brand colours, mascot and real screens untouched, and keep light behind them.
 - Animate with anticipation, action, overshoot and settle. Use easing on every move, arcs for living things, delays between parts of a body. Let nothing alive stay fully still, and let a pose hold long enough to be read.
 - Act the emotion with the whole body before the face: weight, tilt, speed, gaze. Characters look at what the viewer must look at.
 - Draw characters and sets in code as reusable files, one per object, with parameters for pose, expression and light. Reuse the library the brief points to before drawing anything new. Take a mascot from its reference drawing, never from memory, a missing expression included.
