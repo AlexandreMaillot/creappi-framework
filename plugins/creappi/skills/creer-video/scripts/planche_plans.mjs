@@ -2,16 +2,15 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { executer, sonder, terminerEnErreur } from './commandes.mjs';
+import { choisirInstants, VIGNETTES_PAR_PLAN } from './formats.mjs';
 
-const MOMENTS = [0.05, 0.5, 0.95];
 const PLANS_PAR_LIGNE = 2;
 const LARGEUR_VIGNETTE = 300;
 
 function extraire(clip, dossier, rangClip) {
-  const { duree } = sonder(clip);
-  MOMENTS.forEach((moment, i) => {
-    const image = join(dossier, `${String(rangClip * MOMENTS.length + i).padStart(4, '0')}.png`);
-    executer('ffmpeg', ['-y', '-ss', `${duree * moment}`, '-i', clip, '-frames:v', '1', '-vf', `scale=${LARGEUR_VIGNETTE}:-2`, image]);
+  choisirInstants(sonder(clip).duree).forEach((instant, i) => {
+    const image = join(dossier, `${String(rangClip * VIGNETTES_PAR_PLAN + i).padStart(4, '0')}.png`);
+    executer('ffmpeg', ['-y', '-ss', `${instant}`, '-i', clip, '-frames:v', '1', '-vf', `scale=${LARGEUR_VIGNETTE}:-2`, image]);
   });
 }
 
@@ -19,7 +18,7 @@ function assembler(clips, sortie) {
   const dossier = mkdtempSync(join(tmpdir(), 'planche-'));
   try {
     clips.forEach((clip, rang) => extraire(clip, dossier, rang));
-    const mosaique = `tile=${PLANS_PAR_LIGNE * MOMENTS.length}x${Math.ceil(clips.length / PLANS_PAR_LIGNE)}:padding=8:color=gray`;
+    const mosaique = `tile=${PLANS_PAR_LIGNE * VIGNETTES_PAR_PLAN}x${Math.ceil(clips.length / PLANS_PAR_LIGNE)}:padding=8:color=gray`;
     executer('ffmpeg', ['-y', '-i', join(dossier, '%04d.png'), '-vf', mosaique, '-frames:v', '1', '-q:v', '3', sortie]);
   } finally {
     rmSync(dossier, { recursive: true, force: true });

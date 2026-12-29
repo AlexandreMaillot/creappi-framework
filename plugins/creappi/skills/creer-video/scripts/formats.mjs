@@ -52,3 +52,12 @@ export function estDansLaZone(rectangle, format) {
     limites.every((z) => rectangle.gauche >= z.gauche - 1 && rectangle.droite <= z.droite + 1)
   );
 }
+
+const MOMENTS_DE_PLANCHE = [0.05, 0.5, 0.95];
+export const VIGNETTES_PAR_PLAN = MOMENTS_DE_PLANCHE.length;
+
+/** Secondes à montrer d'un clip, jamais après sa dernière image, même très court. */
+export function choisirInstants(duree) {
+  const derniereImage = Math.max(0, duree - 1.5 / IMAGES_PAR_SECONDE);
+  return MOMENTS_DE_PLANCHE.map((moment) => Math.min(duree * moment, derniereImage));
+}

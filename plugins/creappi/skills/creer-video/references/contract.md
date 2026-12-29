@@ -11,6 +11,8 @@ Which files pass from one agent to the next, and their exact form.
 | `plans/plans.json` | shots | the shot list below |
 | `plans/<id>.html` | shots | source of one shot |
 | `plans/dessins/` | shots | characters, sets and props, one file each |
+| `plans/scene/film.py` | shots | 3D look: the scene and its acting, per [render-3d.md](render-3d.md) |
+| `plans/images/` | `calculer_images.py` | 3D look: computed images and `carte.js`, which says which one to show |
 | `plans/<id>.mp4` | shots | rendered shot, silent |
 | `plans/<id>.mp4.json` | `rendre_plan.mjs` | length, measured texts, defects |
 | `plans/polices/` | shots | fonts used by the shots |
@@ -23,7 +25,7 @@ Which files pass from one agent to the next, and their exact form.
 | `montage/son/sources.md` | edit | source and licence of each sound, per [sound.md](sound.md) |
 | `montage/<slug>-<format>.mp4` | edit | final video |
 
-Shared folder: the one the brand sheet names, else `/mnt/project-files/videos/<slug>/` when `/mnt/project-files/` exists, else `~/Movies/<slug>/`. The main session copies there everything above except the rendered shots.
+Shared folder: the one the brand sheet names, else `/mnt/project-files/videos/<slug>/` when `/mnt/project-files/` exists, else `~/Movies/<slug>/`. The main session copies there everything above except the rendered shots. In 3D, it copies the final images too: computing them again would take long.
 
 ## A shot page
 
@@ -82,6 +84,7 @@ Seconds of the edited video. A comma or a full stop makes a short pause. `mot:3`
 | --- | --- |
 | Look at stills | `node rendre_plan.mjs <id>.html <id>.jpg --format vertical --instants 0,0.6,1.2` |
 | Render a shot | `node rendre_plan.mjs <id>.html <id>.mp4 --format vertical` |
+| Compute 3D images | `env/bin/python calculer_images.py plans/scene/film.py plans/images`, options in [render-3d.md](render-3d.md) |
 | Contact sheet of the shots | `node planche_plans.mjs planche.jpg <clip>.mp4 <clip>.mp4 …` |
 | Rhythm band | `node bande_rythmo.mjs <montage>.mp4 narration.json bande-rythmo.mp4` |
 | Export | `node finaliser_video.mjs <montage>.mp4 <finale>.mp4` |

@@ -14,6 +14,8 @@ Get one strong idea and its timed script.
    - Fact, price or feature absent from the brief: return to step 1 with that defect.
    - More than one message: return to step 1 with that defect.
 3. Tell the user the idea in two sentences, without waiting for an answer.
+   - 3D look: give the story shot by shot, in one short line each, and wait for the user's agreement.
+   - Change asked: return to step 1 with the user's words.
 4. Read [plans](04-plans.md).
 
 ## Output
