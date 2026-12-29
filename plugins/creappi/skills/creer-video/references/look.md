@@ -13,11 +13,13 @@ Pick at most three for a video, for a reason written in the brief. None is a val
 | Light rays | evening, spotlights, sun through a window, a proud moment | a dialogue in close-up |
 | Reflection | wet or polished floor, phone or product on a table, final logo | matt ground, busy ground |
 | Repetition of one object | crowd, confetti, dust, rain, a wall of phones | two or three objects, which deserve their own drawing |
-| Real textures and materials | a realistic object or product | a flat drawn style: it would mix two styles |
+| Real textures and materials | a video whose whole look is 3D | a flat drawn style: it would mix two styles |
 
-Real textures, true reflections and light through fog need a 3D scene. Have the object made and rendered in 3D by a skill that does it, when one is available, then place its images in the shot. Never imitate a photo of a material on a flat drawing.
+Real textures, true reflections and light through fog need a 3D scene, so a video wholly in 3D per [render-3d.md](render-3d.md). Never place a 3D image in a drawn shot, and never imitate a photo of a material on a flat drawing.
 
 ## Draw
+
+These recipes are for the drawn look. In 3D, light, reflections and repetition belong to the scene.
 
 Each effect stays a pure function of time and lives in `plans/dessins/`, one file for the whole video, so every shot shares the same light.
 

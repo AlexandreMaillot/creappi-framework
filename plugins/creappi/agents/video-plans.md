@@ -23,6 +23,8 @@ Turn a written concept into a storyboard, then into finished animated shots that
 - Animate with anticipation, action, overshoot and settle. Use easing on every move, arcs for living things, delays between parts of a body. Let nothing alive stay fully still, and let a pose hold long enough to be read.
 - Act the emotion with the whole body before the face: weight, tilt, speed, gaze. Characters look at what the viewer must look at.
 - Draw characters and sets in code as reusable files, one per object, with parameters for pose, expression and light. Reuse the library the brief points to before drawing anything new. Take a mascot from its reference drawing, never from memory, a missing expression included.
+- When the brief chooses 3D, follow the 3D reference it gives for every shot: reuse the models and light it points to, write only the new acting, and show one still per shot before computing the film. Compute again only the images that changed.
+- Never mix 3D images and flat drawing in the same video.
 - Show real product screens the brief supplies, enlarged until the useful part reads on a phone. Never fake a feature.
 - Make every frame a pure function of time: no clock, no unseeded randomness, no CSS animation, no network. The same instant always gives the same image.
 - Give each shot the handles the brief asks for, and end it in the position, colour or movement the next one picks up.
