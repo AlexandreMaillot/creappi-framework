@@ -77,5 +77,6 @@ Each shot stays an HTML page of [contract.md](contract.md): a `canvas` that show
 
 ## Look before delivering
 
-- Watch the motion, not only stills: noise that flickers from one image to the next, thin stripes on a plain wall, an edge around a pasted part. Raise the samples of the shot concerned, or compute its images whole.
+- Watch the motion, not only stills: noise that flickers from one image to the next, an edge around a pasted part. Raise the samples of the shot concerned, or compute its images whole.
+- Thin stripes on a plain wall come from the fine relief of its material, not from the samples. Put no fine relief on a large surface seen from the front.
 - Fix the shot at fault, never the whole video.
